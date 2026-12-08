@@ -772,21 +772,7 @@ img {
   padding-top: 24px;
 }
 
-
 /* Calico main css responsiveness */
-
-/* brianjrussell79 */
-@media (max-width: 1024px) {
-  .site-header--home .nav-links a {
-    padding: 0 10px;
-    font-size: 15px;
-  }
-
-  .site-header--home .nav-links .btn {
-    padding: 8px 16px;
-    margin-left: 8px;
-  }
-}
 
 @media (max-width: 768px) {
   h1 {
@@ -823,9 +809,9 @@ img {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
-}
-/* brianjrussell79 */
- .site-header .container {
+
+  /* brianjrussell79 */
+  .site-header .container {
     flex-direction: column;
     gap: 16px;
     padding-top: 12px;
@@ -874,6 +860,8 @@ img {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+}
+
 @media (max-width: 480px) {
   h1 {
     font-size: 34px;
@@ -892,7 +880,7 @@ img {
   }
 
   /* brianjrussell79 */
- .site-header .container {
+  .site-header .container {
     text-align: center;
   }
 
