@@ -1,5 +1,4 @@
 /* Calico Media marketing site */
-
 :root {
   --ink: #1f1a17;
   --ink-soft: #5b524c;
@@ -51,7 +50,7 @@ html {
 body {
   margin: 0;
   font-family:
-    "CustomFont",
+    'Inter',
     sans-serif;
   font-weight: 400;
   font-size: 17px;
