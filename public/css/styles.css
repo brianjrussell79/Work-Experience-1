@@ -856,10 +856,7 @@ img {
     justify-content: center;
   }
 
-  .playbook-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
+  
 }
 
 @media (max-width: 480px) {
@@ -921,8 +918,5 @@ img {
     aspect-ratio: 4/3;
     border-radius: 12px;
   }
-  .playbook-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
+  
 }
