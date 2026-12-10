@@ -56,7 +56,17 @@
             <img
               class="hero-image"
               src="images/hero-weekly-plan-compress.jpg"
-              alt="A business owner at her desk with a laptop and an open planner"
+              srcset="  
+                images/hero-weekly-plan-480.jpg 480w,
+                images/hero-weekly-plan-768.jpg 768w,
+                images/hero-weekly-plan-1400.jpg 1200w"
+ 
+              sizes="(max-width: 768px) calc(100vw - 48px),
+                (max-width: 1200px) calc((100vw - 112px) / 2),
+                544px"
+                alt="A business owner at her desk with a laptop and an open planner"
+                loading="lazy"
+                decoding="async"
             />
           </div>
         </div>
@@ -216,7 +226,7 @@
               </div>
             </article>
           
-            <div
+            <div>
             <article class="card">
               <img
                 src="images/playbook-referrals.jpg"
