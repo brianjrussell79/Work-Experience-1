@@ -1,4 +1,17 @@
 /* Calico Media marketing site */
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 
 :root {
   --ink: #1f1a17;
@@ -855,8 +868,6 @@ img {
   .hero-actions {
     justify-content: center;
   }
-
-  
 }
 
 @media (max-width: 480px) {
@@ -918,5 +929,4 @@ img {
     aspect-ratio: 4/3;
     border-radius: 12px;
   }
-  
 }
