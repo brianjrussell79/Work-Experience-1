@@ -12,7 +12,6 @@
   font-display: swap;
 }
 
-
 :root {
   --ink: #1f1a17;
   --ink-soft: #5b524c;
@@ -453,7 +452,7 @@ img {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 28px;
 }
 
