@@ -1,5 +1,4 @@
 /* Calico Media marketing site */
-
 :root {
   --ink: #1f1a17;
   --ink-soft: #5b524c;
@@ -21,6 +20,22 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -48,9 +63,13 @@ html {
 
 body {
   margin: 0;
+<<<<<<< HEAD
   font-family:
     "Inter",
     sans-serif;
+=======
+  font-family: "Inter", sans-serif;
+>>>>>>> b87f80e3dc70012dff5a91646109df2203f6887a
   font-weight: 400;
   font-size: 17px;
   line-height: 1.6;
@@ -446,7 +465,7 @@ img {
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 28px;
 }
 
