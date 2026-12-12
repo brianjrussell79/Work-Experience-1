@@ -1,10 +1,10 @@
-const form = document.getElementById('contact-form');
-const statusEl = document.getElementById('form-status');
+const form = document.getElementById("contact-form");
+const statusEl = document.getElementById("form-status");
 
 if (form) {
   const formStartTime = Date.now();
 
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener("DOMContentLoaded", () => {
     const loadTime = form.querySelector('[name="formLoadTime"]');
     const jsEnabled = form.querySelector('[name="jsEnabled"]');
 
@@ -13,11 +13,11 @@ if (form) {
     }
 
     if (jsEnabled) {
-      jsEnabled.value = '1';
+      jsEnabled.value = "1";
     }
   });
 
-  form.addEventListener('submit', async (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const button = form.querySelector('button[type="submit"]');
@@ -27,36 +27,41 @@ if (form) {
     }
 
     if (statusEl) {
-      statusEl.textContent = '';
-      statusEl.className = 'form-status';
+      statusEl.textContent = "";
+      statusEl.className = "form-status";
     }
 
     const data = Object.fromEntries(new FormData(form));
     data.formElapsed = String(Date.now() - formStartTime);
 
     try {
-      const response = await fetch('/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
 
       const result = await response.json();
 
       if (!response.ok || result.ok === false) {
-        throw new Error(result.error || result.message || 'Something went wrong.');
+        throw new Error(
+          result.error || result.message || "Something went wrong.",
+        );
       }
 
       form.reset();
 
       if (statusEl) {
-        statusEl.textContent = "Thanks, we'll be in touch within one business day.";
-        statusEl.classList.add('form-status--success');
+        statusEl.textContent =
+          "Thanks, we'll be in touch within one business day.";
+        statusEl.classList.add("form-status--success");
       }
     } catch (error) {
       if (statusEl) {
-        statusEl.textContent = error.message || 'Something went wrong. Please email hello@calicomedia.co instead.';
-        statusEl.classList.add('form-status--error');
+        statusEl.textContent =
+          error.message ||
+          "Something went wrong. Please email hello@calicomedia.co instead.";
+        statusEl.classList.add("form-status--error");
       }
     } finally {
       if (button) {
