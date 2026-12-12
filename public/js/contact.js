@@ -1,160 +1,67 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
+if (form) {
+  const formStartTime = Date.now();
 
-  const button = form.querySelector('button[type="submit"]');
-  button.disabled = true;
-  statusEl.textContent = '';
-  statusEl.className = 'form-status';
+  document.addEventListener('DOMContentLoaded', () => {
+    const loadTime = form.querySelector('[name="formLoadTime"]');
+    const jsEnabled = form.querySelector('[name="jsEnabled"]');
 
-  const data = Object.fromEntries(new FormData(form));
-
-  try {
-    const response = await fetch('/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    const result = await response.json();
-
-    if (!result.ok) {
-      throw new Error(result.error || 'Something went wrong.');
+    if (loadTime) {
+      loadTime.value = String(formStartTime);
     }
 
-    form.reset();
-    statusEl.textContent = "Thanks, we'll be in touch within one business day.";
-    statusEl.classList.add('form-status--success');
-  } catch (error) {
-    statusEl.textContent = error.message || 'Something went wrong. Please email hello@calicomedia.co instead.';
-    statusEl.classList.add('form-status--error');
-  } finally {
-    button.disabled = false;
-  }
-});
+    if (jsEnabled) {
+      jsEnabled.value = '1';
+    }
+  });
 
-// Timestamp
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("formLoadTime").value = Date.now();
-});
+    const button = form.querySelector('button[type="submit"]');
 
+    if (button) {
+      button.disabled = true;
+    }
 
+    if (statusEl) {
+      statusEl.textContent = '';
+      statusEl.className = 'form-status';
+    }
 
+    const data = Object.fromEntries(new FormData(form));
+    data.formElapsed = String(Date.now() - formStartTime);
 
-// Don't trust client-side validaction...
-const formLoadTime = parseInt(req.body.formLoadTime, 10);
-const elapsedSeconds =
-  (Date.now() - formLoadTime) / 1000;
+    try {
+      const response = await fetch('/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
 
-// Server-side:
-const formLoadTime = parseInt(req.body.formLoadTime, 10);
-const elapsedSeconds =
-  (Date.now() - formLoadTime) / 1000;
+      const result = await response.json();
 
-// If filled in...(HP)
- const honeypotTriggered =
-  req.body.website &&
-  req.body.website.trim() !== ""; 
+      if (!response.ok || result.ok === false) {
+        throw new Error(result.error || result.message || 'Something went wrong.');
+      }
 
-  // If submitted too quickly....(time check)
-  const tooFast = elapsedSeconds < 3;
+      form.reset();
 
-  // Drop silently...(if/either)
-  if (honeypotTriggered || tooFast) {
-    return resizeBy.json( {
-      success: true, 
-      message: "Thanks, we'll be in touch."
-    });
-  }
-
-  // Valid submission...
-  if (!honeypotTriggered && !tooFast) {
-  await sendSupportEmail(formData);
-
-  return res.json({
-    success: true,
-    message: "Thanks, we'll be in touch."
+      if (statusEl) {
+        statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+        statusEl.classList.add('form-status--success');
+      }
+    } catch (error) {
+      if (statusEl) {
+        statusEl.textContent = error.message || 'Something went wrong. Please email hello@calicomedia.co instead.';
+        statusEl.classList.add('form-status--error');
+      }
+    } finally {
+      if (button) {
+        button.disabled = false;
+      }
+    }
   });
 }
-
-document.querySelector(
-  '[name="jsEnabled"]'
-).value = "1";
-
-// Server
-
-const noJavascript =
-  req.body.jsEnabled !== "1";
-
- const honeypotFilled =
-  req.body.website?.trim() !== "";
-
-const elapsedMs =
-  Number(req.body.formElapsed || 0);
-
-const submittedTooFast =
-  elapsedMs < 3000; 
-
-  // Spam
-
-  const isSpam =
-  honeypotFilled ||
-  submittedTooFast;
-  
-
-  if (isSpam) {
-  return res.json({
-    success: true,
-    message: "Thanks, we'll be in touch."
-  });
-}
-
-// Accept Submission
-
-if (!isSpam) {
-  await sendSupportEmail(req.body);
-}
-
-Spam/Legit
-return res.json({
-  success: true,
-  message: "Thanks, we'll be in touch."
-});
-
-
-
-const formStartTime = Date.now();
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const formData = new FormData(form);
-
-  formData.append(
-    "formElapsed",
-    Date.now() - formStartTime
-  );
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
