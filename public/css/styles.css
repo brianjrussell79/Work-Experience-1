@@ -41,18 +41,15 @@ html {
   }
 }
 
-
 body {
   margin: 0;
 
-  font-family:
-    "Inter",
-    sans-serif;
-    font-weight: 400;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--ink);
-    background: var(--cream);
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--cream);
 }
 
 h1,
@@ -875,7 +872,7 @@ img {
     justify-content: center;
   }
 }
-  
+
 @media (max-width: 480px) {
   h1 {
     font-size: 34px;
