@@ -1,3 +1,18 @@
+const app = express();
+const PORT = process.env.PORT || 3000;
+const path = require('path');
+const express = require('express');
+const { sendToSupport } = require('./support');
+
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
+
+app.listen(PORT, () => {
+  console.log(`Calico Media site running at http://localhost:${PORT}`);
+});
+
 app.post('/contact', (req, res) => {
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
@@ -12,17 +27,3 @@ app.post('/contact', (req, res) => {
 });
 
 
-const path = require('path');
-const express = require('express');
-const { sendToSupport } = require('./support');
-
-const app = express();
-const PORT = process.env.PORT || 3000;
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
-
-app.listen(PORT, () => {
-  console.log(`Calico Media site running at http://localhost:${PORT}`);
-});

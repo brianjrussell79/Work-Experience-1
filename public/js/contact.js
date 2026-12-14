@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  
 
   const button = form.querySelector('button[type="submit"]');
 
@@ -39,12 +38,13 @@ form.addEventListener("submit", async (event) => {
   if ((honeypot && honeypot.value) || tooFast) {
     form.reset();
     if (statusEl) {
-      statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+      statusEl.textContent =
+        "Thanks, we'll be in touch within one business day.";
       statusEl.classList.add("form-status--success");
     }
     if (button) button.disabled = false;
-    
-    return resizeBy.json({ok: true});
+
+    return;
   }
 
   try {
@@ -57,12 +57,15 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json();
 
     if (!response.ok || result.ok === false) {
-      throw new Error(result.error || result.message || "Something went wrong.");
+      throw new Error(
+        result.error || result.message || "Something went wrong.",
+      );
     }
 
     form.reset();
     if (statusEl) {
-      statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+      statusEl.textContent =
+        "Thanks, we'll be in touch within one business day.";
       statusEl.classList.add("form-status--success");
     }
   } catch (error) {
