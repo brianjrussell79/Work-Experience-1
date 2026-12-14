@@ -15,7 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-form.addEventListener("submit", async (event) => { . . . });
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
   
 
   const button = form.querySelector('button[type="submit"]');
@@ -42,7 +43,8 @@ form.addEventListener("submit", async (event) => { . . . });
       statusEl.classList.add("form-status--success");
     }
     if (button) button.disabled = false;
-    return;
+    
+    return resizeBy.json({ok: true});
   }
 
   try {
