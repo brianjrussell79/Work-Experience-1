@@ -41,18 +41,15 @@ html {
   }
 }
 
-
 body {
   margin: 0;
 
-  font-family:
-    "Inter",
-    sans-serif;
-    font-weight: 400;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--ink);
-    background: var(--cream);
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--cream);
 }
 
 h1,
@@ -666,6 +663,14 @@ img {
 
 /* Contact */
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .contact-layout {
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -867,7 +872,7 @@ img {
     justify-content: center;
   }
 }
-  
+
 @media (max-width: 480px) {
   h1 {
     font-size: 34px;

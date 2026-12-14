@@ -46,6 +46,21 @@
           <label for="message">How can we help?</label>
           <textarea id="message" name="message" required></textarea>
 
+          <div class="hp-field" aria-hidden="true">
+              <label for="website">
+                Leave this field empty
+              </label>
+                <input
+                    type="text"
+                    id="website"
+                    name="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                 />
+                <input type="hidden" id="formLoadTime" name="formLoadTime"/>
+                <input type="hidden" name="jsEnabled"  value="0"/>
+             
+           </div>      
           <button class="btn" type="submit">Send message</button>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
